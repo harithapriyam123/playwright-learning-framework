@@ -31,7 +31,7 @@ jobs:
         run: npx playwright install --with-deps chromium
 
       - name: Run Playwright API & UI tests
-        run: npx playwright test tests/api-ui-e2e.spec.js tests/pom-directory.spec.js tests/api-employees.spec.js --project=chromium
+        run: xvfb-run --auto-servernum npx playwright test tests/api-ui-e2e.spec.js tests/pom-directory.spec.js tests/api-employees.spec.js --project=chromium
 
       - name: Upload HTML report artifact
         uses: actions/upload-artifact@v4
